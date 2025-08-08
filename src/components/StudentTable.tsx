@@ -7,7 +7,6 @@ interface StudentTableProps {
 
 export default function StudentTable({ students }: StudentTableProps) {
   if (students.length === 0) return null;
-
   const headers = Object.keys(students[0]);
 
   return (
@@ -32,7 +31,7 @@ export default function StudentTable({ students }: StudentTableProps) {
                       src={student.photo}
                       alt="student"
                       className="mx-auto rounded h-12 w-12 object-cover"
-                      onError={(e) => { (e.target as HTMLImageElement).src = ''; }} // fallback blank
+                      onError={(e) => { (e.target as HTMLImageElement).src = ''; }}
                     />
                   ) : (
                     student[key as keyof Student] || ''

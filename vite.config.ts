@@ -18,11 +18,24 @@ export default defineConfig({
         stringArrayEncoding: ['base64'],
         stringArrayThreshold: 0.75,
       },
-      // Optionally, you can specify 'apply' to only apply on build:
-      // apply: 'build',
+      // apply: 'build', // Optional: only obfuscate on production build
     }),
   ],
   build: {
     sourcemap: false,
+    chunkSizeWarningLimit: 500, // 500kB limit; warnings if exceeded
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            // This will split node_modules code into chunks by package name
+            return id
+              .toString()
+              .split('node_modules/')[1]
+              .split('/')[0];
+          }
+        },
+      },
+    },
   },
 });
